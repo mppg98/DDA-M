@@ -2,3 +2,7 @@ reddit_mh_age_ddam2026.csv
 .DS_Store
 data_description.pdf
 data/
+__pycache__/
+*.pyc
+data/
+*.csv

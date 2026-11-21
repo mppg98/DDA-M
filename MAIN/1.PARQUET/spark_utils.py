@@ -5,7 +5,7 @@ import os
 os.environ["HADOOP_HOME"] = r"C:\hadoop"
 os.environ["PATH"] = r"C:\hadoop\bin;" + os.environ["PATH"]
 
-# --- Rutas ---
+# --- path ---
 PROJECT_DIR = Path(__file__).resolve().parents[2]      # .../DDA-M
 RAW_CSV = PROJECT_DIR / "reddit_mh_age_ddam2026.csv"
 DATA_DIR = PROJECT_DIR / "data"

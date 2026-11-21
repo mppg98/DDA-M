@@ -4,7 +4,6 @@ sys.path.append(str(Path(__file__).resolve().parents[1] / "1.PARQUET"))
 from pyspark.sql import functions as F
 from spark_utils import get_spark, p, RAW_PARQUET, DATA_DIR
 
-
 spark = get_spark("01-explore")
 df = spark.read.parquet(p(RAW_PARQUET))
 
@@ -49,6 +48,15 @@ print("Records per age group (target candidate!):")
         F.sum(F.col("is_comment").cast("int")).alias("comments"),
         F.countDistinct("username").alias("users"))
    .show(truncate=False))
+
+print("Age group and category")
+(df.groupBy("category", "age_group")
+   .agg(F.sum((~F.col("is_comment")).cast("int")).alias("posts"),
+        F.sum(F.col("is_comment").cast("int")).alias("comments"),
+        F.countDistinct("username").alias("users"))
+   .orderBy("category", "age_group")
+   .show(truncate=False))
+
 
 print("Top 15 subreddits:")
 df.groupBy("subreddit").count().orderBy(F.desc("count")).show(15, truncate=False)
