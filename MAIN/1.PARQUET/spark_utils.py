@@ -5,14 +5,14 @@ import os
 os.environ["HADOOP_HOME"] = r"C:\hadoop"
 os.environ["PATH"] = r"C:\hadoop\bin;" + os.environ["PATH"]
 
-# --- path ---
+# --- Rutas ---
 PROJECT_DIR = Path(__file__).resolve().parents[2]      # .../DDA-M
 RAW_CSV = PROJECT_DIR / "reddit_mh_age_ddam2026.csv"
 DATA_DIR = PROJECT_DIR / "data"
+RAW_CSV = DATA_DIR / "reddit_mh_age_ddam2026.csv"
 RAW_PARQUET = DATA_DIR / "raw_parquet"
 POSTS_PARQUET = DATA_DIR / "clean_posts"
 COMMENTS_PARQUET = DATA_DIR / "clean_comments"
-
 
 def p(path):
     return str(path).replace("\\", "/")

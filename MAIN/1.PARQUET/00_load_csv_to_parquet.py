@@ -1,6 +1,6 @@
 import time
 from pyspark.sql.types import StructType, StructField, StringType
-from MAIN.PARQUET.spark_utils import get_spark, p, RAW_CSV, RAW_PARQUET
+from spark_utils import get_spark, p, RAW_CSV, RAW_PARQUET
 
 EXPECTED_POSTS = 604_852
 EXPECTED_COMMENTS = 3_833_749
