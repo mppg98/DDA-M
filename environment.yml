@@ -3,7 +3,7 @@ channels:
   - conda-forge
 dependencies:
   - python=3.12
-  - openjdk=17      # Java comes with the env, so nobody installs it by hand
+  - openjdk=17      
   - pyspark>=3.5
   - pandas
   - pyarrow
